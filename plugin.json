@@ -1,0 +1,10 @@
+{
+  "id": "my-plugin",
+  "name": "My Plugin",
+  "description": "A brief description of what this plugin does",
+  "version": "0.1.0",
+  "aliases": [],
+  "docs": "",
+  "icon": "",
+  "capabilities": ["abis", "actions", "deployments"]
+}
