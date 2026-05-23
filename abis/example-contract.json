@@ -1,0 +1,31 @@
+{
+  "name": "ExampleContract",
+  "description": "Description of what this contract does",
+  "functions": {
+    "exampleView": {
+      "signature": "exampleView(address,uint256)",
+      "inputs": [
+        { "name": "account", "type": "address", "description": "The account to query" },
+        { "name": "amount", "type": "uint256", "description": "The amount parameter" }
+      ],
+      "outputs": [
+        { "name": "result", "type": "uint256", "description": "The computed result" }
+      ],
+      "stateMutability": "view",
+      "description": "A view function that computes something useful"
+    },
+    "exampleAction": {
+      "signature": "exampleAction(address,uint256,bytes)",
+      "inputs": [
+        { "name": "token", "type": "address", "description": "Token to operate on" },
+        { "name": "amount", "type": "uint256", "description": "Amount to process" },
+        { "name": "data", "type": "bytes", "description": "Additional calldata" }
+      ],
+      "outputs": [
+        { "name": "success", "type": "bool", "description": "Whether the action succeeded" }
+      ],
+      "stateMutability": "nonpayable",
+      "description": "An action function that modifies state"
+    }
+  }
+}

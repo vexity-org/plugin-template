@@ -1,0 +1,17 @@
+{
+  "chainId": 42161,
+  "contracts": {
+    "example-contract": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "name": "ExampleContract",
+      "abiRef": "example-contract",
+      "description": "Deployed instance of ExampleContract on Arbitrum. Replace 0x0 with actual deployment address."
+    },
+    "external-dependency": {
+      "address": "0x1234567890AbcdEF1234567890aBcDef12345678",
+      "name": "ExternalProtocolContract",
+      "abiRef": "example-contract",
+      "description": "Third-party contract your plugin interacts with (e.g., a DEX router, lending pool)"
+    }
+  }
+}

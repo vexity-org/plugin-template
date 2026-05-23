@@ -1,0 +1,11 @@
+{
+  "chainId": 11155111,
+  "contracts": {
+    "example-contract": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "name": "ExampleContract",
+      "abiRef": "example-contract",
+      "description": "Testnet deployment of ExampleContract. Replace 0x0 with actual deployment address."
+    }
+  }
+}

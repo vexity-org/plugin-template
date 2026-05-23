@@ -1,0 +1,67 @@
+{
+  "id": "my-plugin:example-strategy",
+  "name": "Example Automated Strategy",
+  "description": "An automated strategy that monitors a condition and executes a multi-step flow when triggered. Use this as a template for building automated DeFi strategies like rebalancing, compounding, or stop-loss.",
+  "tags": ["example", "automation", "strategy", "template"],
+  "triggers": [
+    "automate the example strategy",
+    "set up automated monitoring",
+    "create an example automation"
+  ],
+  "params": [
+    {
+      "name": "target",
+      "type": "address",
+      "required": true,
+      "description": "Address of the target to monitor and act on"
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "required": true,
+      "description": "Threshold value that triggers the strategy (in basis points)"
+    },
+    {
+      "name": "optionalSetting",
+      "type": "string",
+      "required": false,
+      "description": "An optional configuration parameter",
+      "default": "true"
+    }
+  ],
+  "steps": [
+    {
+      "actionId": "my-plugin:example-action",
+      "params": { "account": "$target", "amount": "MAX" },
+      "label": "Step 1 — Read current state and prepare"
+    },
+    {
+      "actionId": "some-protocol:swap",
+      "params": { "amountIn": "$step.0.output" },
+      "label": "Step 2 — Execute based on step 1 output"
+    },
+    {
+      "actionId": "some-protocol:deposit",
+      "params": { "amount": "$step.1.output" },
+      "label": "Step 3 — Finalize the strategy execution"
+    }
+  ],
+  "examples": [
+    {
+      "input": "Set up automated monitoring for 0xabc with a 5% threshold",
+      "params": {
+        "target": "0xAbC1234567890AbCdEf1234567890aBcDeF12345",
+        "threshold": "500",
+        "optionalSetting": "true"
+      }
+    }
+  ],
+  "conditionTemplate": {
+    "actionId": "my-plugin:example-action",
+    "params": {
+      "account": "$target",
+      "amount": "$threshold"
+    },
+    "description": "Triggers when the monitored value exceeds the configured threshold. The condition is checked on each automation cycle."
+  }
+}

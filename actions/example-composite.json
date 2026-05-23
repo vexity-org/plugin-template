@@ -1,0 +1,58 @@
+{
+  "id": "my-plugin:example-composite",
+  "abiRef": "example-contract",
+  "functionName": "exampleAction",
+  "builderType": "weiroll",
+  "name": "Example Composite Action",
+  "description": "A multi-step Weiroll action that orchestrates several sub-actions",
+  "detail": "This is an example of a composite action that chains multiple steps together. Each step's output can be referenced by subsequent steps using $step.N.output notation. Use this pattern for complex flows like rebalancing, compounding, or multi-protocol strategies.",
+  "tags": ["composite", "weiroll", "multi-step", "orchestration"],
+  "triggers": [
+    "do the full composite flow",
+    "execute the multi-step action"
+  ],
+  "params": {
+    "tokenId": {
+      "type": "number",
+      "description": "ID of the position to operate on"
+    },
+    "slippageBps": {
+      "type": "number",
+      "required": false,
+      "description": "Slippage tolerance in basis points",
+      "default": "100"
+    }
+  },
+  "hideParams": ["deadline", "minAmountOut"],
+  "steps": [
+    {
+      "action": "my-plugin:example-action",
+      "description": "First step — reads state and returns data",
+      "params": {
+        "account": "$context.owner",
+        "amount": "$params.tokenId"
+      }
+    },
+    {
+      "action": "some-protocol:swap",
+      "description": "Second step — uses output from step 0",
+      "params": {
+        "amountIn": "$step.0.output.result",
+        "slippageBps": "$params.slippageBps"
+      }
+    },
+    {
+      "action": "some-protocol:deposit",
+      "description": "Third step — deposits the swapped amount",
+      "params": {
+        "amount": "$step.1.output.amountOut"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "input": "Run the full composite flow for position #42 with 0.5% slippage",
+      "params": { "tokenId": "42", "slippageBps": "50" }
+    }
+  ]
+}

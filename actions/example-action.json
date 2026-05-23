@@ -1,0 +1,42 @@
+{
+  "id": "my-plugin:example-action",
+  "abiRef": "example-contract",
+  "functionName": "exampleView",
+  "builderType": "standard",
+  "name": "Example Action",
+  "description": "Short description used for retrieval ranking (1-2 sentences)",
+  "detail": "Extended description injected into the agent's context. Explain when to use this action, what it does under the hood, and any important caveats or prerequisites.",
+  "tags": ["example", "template", "keyword1", "keyword2"],
+  "triggers": [
+    "natural language phrase that should match this action",
+    "another way a user might request this",
+    "yet another trigger phrase"
+  ],
+  "params": {
+    "account": {
+      "type": "address",
+      "description": "The target account address"
+    },
+    "amount": {
+      "type": "amount",
+      "description": "The amount to process (resolved from token decimals)"
+    },
+    "optionalParam": {
+      "type": "number",
+      "required": false,
+      "description": "An optional parameter with a default value",
+      "default": "100"
+    }
+  },
+  "examples": [
+    {
+      "input": "Do the example action for 0xabc... with 1000 USDC",
+      "params": {
+        "account": "0xAbC1234567890AbCdEf1234567890aBcDeF12345",
+        "amount": "1000000000"
+      }
+    }
+  ],
+  "composesBefore": ["my-plugin:next-step-action"],
+  "composesAfter": ["my-plugin:prerequisite-action"]
+}
